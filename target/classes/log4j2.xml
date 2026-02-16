@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <!-- ===================== -->
+    <!-- APPENDERS -->
+    <!-- ===================== -->
+    <Appenders>
+
+        <!-- Console Appender -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %c{1} - %msg%n" />
+        </Console>
+
+        <!-- File Appender -->
+        <File name="FileAppender"
+              fileName="logs/revhire.log"
+              append="true">
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %c{1} - %msg%n" />
+        </File>
+
+    </Appenders>
+
+    <!-- ===================== -->
+    <!-- LOGGERS -->
+    <!-- ===================== -->
+    <Loggers>
+
+        <!-- Application Package Logger -->
+        <Logger name="com.example.RevHireproject"
+                level="info"
+                additivity="false">
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="FileAppender"/>
+        </Logger>
+
+        <!-- Root Logger -->
+        <Root level="error">
+            <AppenderRef ref="ConsoleAppender"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
